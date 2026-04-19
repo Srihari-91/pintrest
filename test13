@@ -1,0 +1,11 @@
+import sqlite3
+
+conn = sqlite3.connect("users.db")
+cursor = conn.cursor()
+
+# ❌ Vulnerable: directly concatenating user input into SQL
+user_input = input("Enter username: ")
+query = "SELECT * FROM users WHERE name = '" + user_input + "';"
+
+cursor.execute(query)   # This line is vulnerable to SQL injection
+print(cursor.fetchall())
